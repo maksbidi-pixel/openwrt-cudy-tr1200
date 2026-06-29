@@ -1,0 +1,32 @@
+name: Build OpenWrt Cudy TR1200
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Build firmware
+        uses: izer-xyz/openwrt-imagebuilder-action@v1
+        with:
+          image: ramips-mt76x8
+          profile: cudy_tr1200-v1
+          openwrt-version: 25.12.4
+          packages: >
+            luci
+            luci-ssl
+            ttyd
+            luci-app-ttyd
+            nano
+            curl
+            wget
+            ca-bundle
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: openwrt-cudy-tr1200
+          path: bin/targets/**
+          
